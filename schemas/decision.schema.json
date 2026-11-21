@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://life-os.local/schemas/decision.schema.json",
+  "title": "Q-One Decision Input",
+  "description": "External input contract for creating a decision. System-managed fields are excluded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "domain",
+    "question",
+    "options",
+    "success_criterion",
+    "deadline",
+    "reversible",
+    "risk_level"
+  ],
+  "properties": {
+    "domain": {
+      "type": "string",
+      "enum": [
+        "physical_health",
+        "mental_emotion",
+        "time_attention",
+        "finance",
+        "work_career",
+        "learning_skill",
+        "creation_output",
+        "relationships",
+        "environment_order",
+        "risk_safety"
+      ]
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "expected_cost_hours"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "expected_cost_hours": {
+            "type": "number",
+            "minimum": 0
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "success_criterion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "reversible": {
+      "type": "boolean"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    }
+  }
+}

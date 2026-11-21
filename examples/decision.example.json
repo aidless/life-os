@@ -1,0 +1,26 @@
+{
+  "domain": "work_career",
+  "question": "周五下午是写论文方法节，还是参加组会？",
+  "options": [
+    {
+      "id": "write",
+      "label": "连续写 4 小时方法节",
+      "expected_cost_hours": 4,
+      "notes": "不处理消息，只保留一个交付目标"
+    },
+    {
+      "id": "meetings",
+      "label": "参加组会并整理反馈",
+      "expected_cost_hours": 2
+    },
+    {
+      "id": "split",
+      "label": "先写作 2 小时，再参加后半场组会",
+      "expected_cost_hours": 5
+    }
+  ],
+  "success_criterion": "周五 18:00 前完成论文方法节 1000 字以上，且不错过组会关键结论",
+  "deadline": "2026-10-30",
+  "reversible": true,
+  "risk_level": "low"
+}
