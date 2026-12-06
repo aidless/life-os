@@ -9,7 +9,7 @@ description = "Auditable personal decision system: baseline-first, calibration-a
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-dependencies = ["jsonschema>=4.20"]
+dependencies = ["jsonschema>=4.26.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5", "pyyaml>=6"]
