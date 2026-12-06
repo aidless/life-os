@@ -12,7 +12,7 @@ license = { text = "MIT" }
 dependencies = ["jsonschema>=4.20"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.5", "pyyaml>=6"]
+dev = ["pytest>=8", "ruff>=0.5", "pyyaml>=6.0.4"]
 
 [project.scripts]
 lifeos = "lifeos.cli:main"
